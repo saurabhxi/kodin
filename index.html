@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231A73E8'/><text x='50%' y='53%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='38'>K</text></svg>">
+    <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#131314">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', '"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            m3: {
+              ink: '#202124',
+              muted: '#5F6368',
+              blue: '#1A73E8',
+              blueHover: '#1557B0',
+              surface: '#F1F3F4',
+              surfaceHover: '#E8EAED',
+              darkBg: '#131314',
+              darkSurface: '#1E1F20',
+              darkSurfaceHover: '#282A2C',
+              darkInk: '#E3E3E3',
+              darkMuted: '#9AA0A6',
+            }
+          },
+          boxShadow: {
+            'search': '0 1px 6px rgba(32, 33, 36, 0.16)',
+            'search-hover': '0 2px 10px rgba(32, 33, 36, 0.22)',
+            'card-hover': '0 4px 16px rgba(32, 33, 36, 0.08)',
+            'modal': '0 24px 48px rgba(0, 0, 0, 0.24)',
+          }
+        }
+      }
+    };
+  </script>
+
+<link rel="stylesheet" href="style.css" />
+
+</head>
+
+<body class="bg-white text-m3-ink dark:bg-m3-darkBg dark:text-m3-darkInk min-h-screen transition-colors duration-200 selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-900/50 dark:selection:text-blue-100">
+
+  <!-- =========================================================
+       STICKY HEADER & MATERIAL 3 SUB-NAVIGATION
+  ========================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-m3-darkBg/95 backdrop-blur-md border-b border-gray-100 dark:border-gray-800/80 transition-colors duration-200">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Top Header Row: Brand | Floating Pill Search | Utility Actions -->
+      <div class="flex items-center justify-between gap-3 sm:gap-6 h-[68px]">
+
+        <!-- Left: KODIN Brand Mark -->
+        <button onclick="switchTab('discover')" class="flex items-center gap-2.5 group focus:outline-none shrink-0" aria-label="KODIN Home">
+          <!-- Custom Colorful Geometric SVG Emblem (Chrome Web Store inspired) -->
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+            <svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="36" height="36" rx="11" fill="#F1F3F4" class="dark:fill-[#282A2C]"/>
+              <!-- Left vertical bar (Google Blue) -->
+              <rect x="10" y="9" width="5.5" height="22" rx="2.75" fill="#1A73E8"/>
+              <!-- Upper diagonal arm (Google Green) -->
+              <path d="M18.5 19.5L27.5 10.5C28.5 9.5 30.1 9.5 31 10.5C31.9 11.4 31.9 13 30.9 13.9L22.2 22.6" stroke="#34A853" stroke-width="5" stroke-linecap="round"/>
+              <!-- Lower diagonal arm (Google Red/Yellow accent) -->
+              <path d="M19.5 19.8L28.5 28.8" stroke="#EA4335" stroke-width="5" stroke-linecap="round"/>
+              <!-- Center pivot dot (Google Yellow) -->
+              <circle cx="19.5" cy="20" r="3.4" fill="#FBBC04"/>
+            </svg>
+          </div>
+          <div class="flex flex-col items-start leading-none">
+            <span class="font-display font-bold text-[21px] tracking-tight text-m3-ink dark:text-white">kodin</span>
+            <span class="text-[10px] font-medium tracking-wide text-m3-muted dark:text-m3-darkMuted hidden sm:inline">campus hub</span>
+          </div>
+        </button>
+
+        <!-- Center: Floating Pill Search Bar -->
+        <div class="flex-1 min-w-0 max-w-[580px] relative">
+          <div class="relative flex items-center w-full rounded-full bg-white dark:bg-[#282A2C] shadow-search hover:shadow-search-hover focus-within:shadow-search-hover border border-gray-100 dark:border-gray-700/60 transition-all duration-200">
+            <span class="pl-2.5 sm:pl-4 pr-1.5 sm:pr-2.5 text-m3-muted dark:text-m3-darkMuted flex items-center pointer-events-none">
+              <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="7.5" />
+                <path stroke-linecap="round" d="M20 20l-3.8-3.8" />
+              </svg>
+            </span>
+            <input
+              id="global-search"
+              type="text"
+              autocomplete="off"
+              placeholder="Search..."
+             class="w-full min-w-0 py-2 sm:py-2.5 pr-2 sm:pr-10 bg-transparent text-sm sm:text-base leading-normal text-m3-ink dark:text-white placeholder:text-m3-muted dark:placeholder:text-m3-darkMuted focus:outline-none"
+             />
+            <button
+              id="clear-search-btn"
+              onclick="clearSearch()"
+              class="hidden absolute right-3 p-1 rounded-full text-m3-muted hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+              aria-label="Clear search"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Dark Mode Toggle, Quick Tools Grid, Profile Avatar -->
+        <div class="flex items-center gap-1 sm:gap-2 shrink-0 relative">
+
+          <!-- Dark Mode Toggle Button -->
+          <button
+            id="header-theme-toggle"
+            onclick="toggleDarkMode()"
+            class="p-2.5 rounded-full text-m3-muted dark:text-m3-darkMuted hover:bg-gray-100 dark:hover:bg-m3-darkSurfaceHover transition-colors"
+            title="Toggle Dark Mode"
+            aria-label="Toggle Dark Mode"
+          >
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+          </button>
+
+          <!-- Quick Tools Grid Button (9-dots Google Launcher Style) -->
+          <button
+            id="quick-apps-btn"
+            onclick="kodinTogglePopover('quick-apps-popover')"
+            class="p-2.5 rounded-full text-m3-muted dark:text-m3-darkMuted hover:bg-gray-100 dark:hover:bg-m3-darkSurfaceHover transition-colors"
+            title="Quick Student Tools"
+            aria-label="Quick Student Tools"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <circle cx="5" cy="5" r="2" /><circle cx="12" cy="5" r="2" /><circle cx="19" cy="5" r="2" />
+              <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
+              <circle cx="5" cy="19" r="2" /><circle cx="12" cy="19" r="2" /><circle cx="19" cy="19" r="2" />
+            </svg>
+          </button>
+
+          <!-- Circular Student Avatar Badge ("S") -->
+          <button
+            id="profile-btn"
+            onclick="kodinTogglePopover('profile-popover')"
+            class="relative ml-1 w-9 h-9 rounded-full p-[2px] bg-gradient-to-tr from-[#1A73E8] via-[#34A853] to-[#FBBC04] hover:scale-105 transition-transform focus:outline-none"
+            title="Student Profile & Saved"
+            aria-label="Student Profile"
+          >
+            <div class="w-full h-full rounded-full bg-m3-blue text-white font-display font-bold text-sm flex items-center justify-center border-2 border-white dark:border-m3-darkBg">
+              S
+            </div>
+            <span id="bookmark-dot" class="hidden absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-red-500 border-2 border-white dark:border-m3-darkBg text-[9px] font-bold text-white flex items-center justify-center"></span>
+          </button>
+
+          <!-- Quick Tools Popover -->
+          <div id="quick-apps-popover" class="hidden absolute right-0 top-14 w-72 rounded-3xl bg-white dark:bg-[#282A2C] shadow-modal border border-gray-100 dark:border-gray-700 p-4 z-50 animate-fade-in">
+            <div class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted px-2 mb-3">Quick Launch</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="openToolSection('attendance')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-[#D3EEFA] dark:bg-sky-900/60 text-sky-700 dark:text-sky-300 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <span class="text-[11px] font-medium text-center leading-tight">Attendance</span>
+              </button>
+              <button onclick="openToolSection('sgpa')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-[#DCE5FA] dark:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                </div>
+                <span class="text-[11px] font-medium text-center leading-tight">SGPA Calc</span>
+              </button>
+              <button onclick="openToolSection('countdown')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-[#FCE8D5] dark:bg-orange-900/60 text-orange-700 dark:text-orange-300 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <span class="text-[11px] font-medium text-center leading-tight">Countdown</span>
+              </button>
+              <button onclick="openFilteredNotes({ type: 'PYQs' })" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-[#C4EED0] dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <span class="text-[11px] font-medium text-center leading-tight">PYQ Vault</span>
+              </button>
+              <button onclick="switchTab('campus')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                </div>
+                <span class="text-[11px] font-medium text-center leading-tight">Mess & Bus</span>
+              </button>
+              <button onclick="openFilteredNotes({ bookmarkedOnly: true })" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+                <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+                </div>
+                <span class="text-[11px] font-medium text-center leading-tight">Saved</span>
+              </button>
+              <button type="button" onclick="openFilteredNotes({ type: 'Notes' })" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+        <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900/60 text-purple-700 dark:text-purple-300 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+        </div>
+        <span class="text-[11px] font-medium text-center leading-tight">Notes</span>
+      </button>
+
+      <button type="button" onclick="openFilteredNotes({ type: 'Syllabus' })" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+        <div class="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-900/60 text-teal-700 dark:text-teal-300 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
+        </div>
+        <span class="text-[11px] font-medium text-center leading-tight">Syllabus</span>
+      </button>
+
+      <button type="button" onclick="openFilteredNotes({ type: 'Lab Manuals' })" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+        <div class="w-10 h-10 rounded-xl bg-cyan-100 dark:bg-cyan-900/60 text-cyan-700 dark:text-cyan-300 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
+        </div>
+        <span class="text-[11px] font-medium text-center leading-tight">Lab Manuals</span>
+      </button>
+            </div>
+          </div>
+
+          <!-- Profile & Bookmarks Popover -->
+<!-- Profile & Bookmarks Popover -->
+  <div id="profile-popover" class="hidden absolute right-0 top-14 w-72 rounded-3xl bg-white dark:bg-[#282A2C] shadow-modal border border-gray-100 dark:border-gray-700 p-4 z-50">
+    <div class="flex items-center gap-3 pb-3.5 border-b border-gray-100 dark:border-gray-700">
+      <div class="w-11 h-11 rounded-full bg-m3-blue text-white font-display font-bold text-lg flex items-center justify-center shrink-0">S</div>
+      <div class="min-w-0">
+        <div class="font-display font-semibold text-base truncate">STUDENT</div>
+        <div class="text-xs text-m3-muted dark:text-m3-darkMuted truncate">LUCKNOW UNIVERSITY</div>
+      </div>
+    </div>
+
+    <div id="profile-popover" class="hidden absolute right-0 top-14 w-72 rounded-3xl bg-white dark:bg-[#282A2C] shadow-modal border border-gray-100 dark:border-gray-700 p-4 z-50">
+    <div class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted px-2 mb-2">Student Menu</div>
+
+    <div class="space-y-1">
+      <button type="button" onclick="openFilteredNotes({ branch: 'CSE', semester: '3', type: 'All' }); kodinTogglePopover('profile-popover');" class="w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-left text-sm font-medium hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+        <span>CSE Sem 3 Notes &amp; PYQs</span>
+        <span class="text-xs text-m3-blue dark:text-sky-400 font-semibold">Open</span>
+      </button>
+
+      <button type="button" onclick="openFilteredNotes({ bookmarkedOnly: true }); kodinTogglePopover('profile-popover');" class="w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-left text-sm font-medium hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+        <span>Saved Items</span>
+        <span id="kodin-saved-count" class="text-xs px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-900/60 text-rose-700 dark:text-rose-300 font-semibold">0</span>
+      </button>
+
+      <button type="button" onclick="openFilteredNotes({ branch: 'All', semester: 'All', type: 'All', bookmarkedOnly: false }); kodinTogglePopover('profile-popover');" class="w-full flex items-center justify-between px-3 py-2.5 rounded-2xl text-left text-sm font-medium hover:bg-m3-surface dark:hover:bg-gray-700/60 transition-colors">
+        <span>Reset Filters</span>
+        <span class="text-xs text-m3-muted dark:text-m3-darkMuted">All</span>
+      </button>
+    </div>
+  </div>  
+
+    <div class="mt-3 pt-3 border-t border-gray-100 dark:border-gray-700 flex items-center justify-between px-1">
+      <span class="text-[11px] text-m3-muted dark:text-m3-darkMuted">Local session · No login</span>
+      <button type="button" onclick="kodinResetFilters(); kodinTogglePopover('profile-popover');" class="text-xs font-medium text-rose-600 dark:text-rose-400 hover:underline">
+        Reset Filters
+      </button>
+    </div>
+  </div>
+
+        </div>
+      </div>
+
+      <!-- Sub-Navigation Tabs (Chrome Web Store style) -->
+      <nav class="flex items-center gap-6 sm:gap-8 overflow-x-auto no-scrollbar -mb-px" aria-label="Main navigation">
+        <button data-tab="discover" onclick="switchTab('discover')" class="nav-tab relative py-3 text-[14px] font-medium whitespace-nowrap transition-colors">
+          Discover
+          <span class="tab-indicator absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full bg-m3-blue transition-opacity"></span>
+        </button>
+        <button data-tab="notes" onclick="switchTab('notes')" class="nav-tab relative py-3 text-[14px] font-medium whitespace-nowrap transition-colors">
+          Notes &amp; PYQs
+          <span class="tab-indicator absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full bg-m3-blue transition-opacity"></span>
+        </button>
+        <button data-tab="tools" onclick="switchTab('tools')" class="nav-tab relative py-3 text-[14px] font-medium whitespace-nowrap transition-colors">
+          Tools
+          <span class="tab-indicator absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full bg-m3-blue transition-opacity"></span>
+        </button>
+        <button data-tab="campus" onclick="switchTab('campus')" class="nav-tab relative py-3 text-[14px] font-medium whitespace-nowrap transition-colors">
+          Campus
+          <span class="tab-indicator absolute bottom-0 left-0 right-0 h-[3px] rounded-t-full bg-m3-blue transition-opacity"></span>
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT CONTAINER
+  ========================================================== -->
+  <main class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-20">
+
+    <!-- LIVE GLOBAL SEARCH RESULTS BANNER (Visible when searching outside Notes tab) -->
+    <section id="global-search-results" class="hidden mb-10 animate-fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-[22px] font-display font-bold">Search results for "<span id="search-query-label" class="text-m3-blue"></span>"</h2>
+          <p id="search-count-label" class="text-sm text-m3-muted dark:text-m3-darkMuted mt-0.5"></p>
+        </div>
+        <button onclick="clearSearch()" class="px-4 py-1.5 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+          Clear search
+        </button>
+      </div>
+      <div id="global-search-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+    </section>
+
+    <!-- =======================================================
+         TAB 1: DISCOVER (Faithful Chrome Web Store Layout)
+    ======================================================== -->
+    <div id="tab-discover" class="space-y-12 animate-fade-in">
+
+      <!-- 1. HERO CAROUSEL BANNER -->
+      <section aria-label="Featured campus resources">
+        <div
+          id="hero-banner"
+          class="relative rounded-[24px] p-6 sm:p-10 lg:px-14 lg:py-11 transition-colors duration-500 overflow-hidden"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Side: Rich Visual Preview Card -->
+            <div class="lg:col-span-5">
+              <div id="hero-visual" class="rounded-[18px] overflow-hidden shadow-lg aspect-[16/10] w-full transition-all duration-300">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Right Side: Title, Subtitle, Meta Divider, Outlined Pill Button -->
+            <div class="lg:col-span-7 flex flex-col items-start lg:pl-4">
+              <span id="hero-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/75 dark:bg-black/30 text-m3-ink dark:text-white mb-3 backdrop-blur-sm"></span>
+              <h1 id="hero-title" class="font-display font-bold text-[28px] sm:text-[36px] lg:text-[40px] leading-[1.15] tracking-tight text-m3-ink dark:text-white"></h1>
+              <p id="hero-subtitle" class="mt-2.5 text-[15px] sm:text-[16px] text-m3-ink/80 dark:text-gray-200 max-w-xl leading-relaxed"></p>
+
+              <!-- Rating & Usage Meta separated by thin vertical divider -->
+              <div class="flex items-center gap-4 mt-5 text-m3-ink dark:text-gray-100">
+                <div class="flex items-center gap-1 font-semibold text-[15px]">
+                  <span id="hero-rating"></span>
+                  <svg class="w-4 h-4 text-m3-ink dark:text-amber-300 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                </div>
+                <span class="h-7 w-px bg-m3-ink/25 dark:bg-white/25"></span>
+                <div class="leading-tight">
+                  <div id="hero-users" class="font-semibold text-[15px]"></div>
+                  <div class="text-[12px] text-m3-ink/70 dark:text-gray-300">Students</div>
+                </div>
+              </div>
+
+              <!-- Outlined Pill Action Button (exact Chrome Web Store style) -->
+              <button
+                id="hero-cta"
+                class="mt-6 px-6 py-2.5 rounded-full border border-m3-ink/60 dark:border-white/60 text-m3-ink dark:text-white text-[14px] font-medium hover:bg-m3-ink/10 dark:hover:bg-white/10 active:scale-[0.98] transition-all"
+              ></button>
+            </div>
+          </div>
+
+          <!-- Bottom Right Carousel Controls: <  1 / 4  >  || -->
+          <div class="flex items-center justify-end gap-3 mt-6 lg:mt-2 text-m3-ink dark:text-gray-100">
+            <button onclick="prevHeroSlide()" class="p-2 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors" aria-label="Previous slide">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <span id="hero-counter" class="text-[13px] font-medium tabular-nums select-none min-w-[36px] text-center">1 / 4</span>
+            <button onclick="nextHeroSlide()" class="p-2 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors" aria-label="Next slide">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button id="hero-play-btn" onclick="toggleHeroAutoplay()" class="p-2 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition-colors" aria-label="Pause or play carousel">
+              <!-- Pause Icon -->
+              <svg id="hero-pause-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+              <!-- Play Icon -->
+              <svg id="hero-play-icon" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TOP CATEGORIES ROW -->
+      <section aria-label="Top categories">
+        <h2 class="font-display font-bold text-[22px] sm:text-[26px] tracking-tight mb-5">Top categories</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
+
+          <!-- Category 1: PYQ Papers -->
+          <button onclick="openFilteredNotes({ type: 'PYQs' })" class="group flex items-center justify-between px-3 sm:px-5 py-4 gap-2 rounded-[16px] bg-[#DCE5FA] dark:bg-[#1E2A45] hover:brightness-95 dark:hover:brightness-110 transition-all text-left">
+            <span class="font-medium text-[14px] sm:text-[15px] whitespace-nowrap text-m3-ink dark:text-blue-100">PYQ Papers</span>
+            <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#A8C7FA] dark:bg-blue-700/70 text-m3-ink dark:text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            </span>
+          </button>
+
+          <!-- Category 2: Topper Notes -->
+          <button onclick="openFilteredNotes({ type: 'Notes' })" class="group flex items-center justify-between px-3 sm:px-5 py-4 gap-2 rounded-[16px] bg-purple-50 dark:bg-[#2A2238] hover:brightness-95 dark:hover:brightness-110 transition-all text-left">
+            <span class="font-medium text-[14px] sm:text-[15px] whitespace-nowrap text-m3-ink dark:text-gray-100">Notes</span>
+            <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#D2D5D9] dark:bg-gray-600 text-m3-ink dark:text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </span>
+          </button>
+
+          <!-- Category 3: Calculators -->
+          <button onclick="switchTab('tools')" class="group flex items-center justify-between px-3 sm:px-5 py-4 gap-2 py-4 rounded-[16px] bg-[#C2E7FF] dark:bg-[#173245] hover:brightness-95 dark:hover:brightness-110 transition-all text-left">
+            <span class="font-medium text-[14px] sm:text-[15px] whitespace-nowrap text-m3-ink dark:text-sky-100">Calculator</span>
+            <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#7FCFFF] dark:bg-sky-700/80 text-m3-ink dark:text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </span>
+          </button>
+
+          <!-- Category 4: Lab Manuals -->
+          <button onclick="openFilteredNotes({ type: 'Lab Manuals' })" class="group flex items-center justify-between px-3 sm:px-5 py-4 gap-2 py-4 rounded-[16px] bg-[#C4EED0] dark:bg-[#193524] hover:brightness-95 dark:hover:brightness-110 transition-all text-left">
+            <span class="font-medium text-[14px] sm:text-[15px] whitespace-nowrap text-m3-ink dark:text-emerald-100">Lab Manuals</span>
+            <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#6DD58C] dark:bg-emerald-700/80 text-m3-ink dark:text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            </span>
+          </button>
+
+          <!-- Category 5: Syllabus -->
+          <button onclick="openFilteredNotes({ type: 'Syllabus' })" class="col-span-2 sm:col-span-1 group flex items-center justify-between px-3 sm:px-5 py-4 gap-2 rounded-[16px] bg-purple-50 dark:bg-[#2A2238] hover:brightness-95 dark:hover:brightness-110 transition-all text-left">
+            <span class="font-medium text-[14px] sm:text-[15px] whitespace-nowrap text-m3-ink dark:text-gray-100">Syllabus</span>
+            <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-purple-200 dark:bg-purple-600/80 text-purple-900 dark:text-white flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            </span>
+          </button> 
+
+        </div>
+      </section>
+
+      <!-- 3. RECOMMENDED FOR YOU (5-Card Grid) -->
+      <section aria-label="Recommended for you">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-display font-bold text-[22px] sm:text-[26px] tracking-tight">Recommended for you</h2>
+          <button onclick="openFilteredNotes({})" class="text-[14px] font-medium text-m3-blue dark:text-blue-400 hover:underline px-2 py-1 rounded-lg">See more</button>
+        </div>
+        <div id="recommended-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 4. TOP CHARTS (3-Column Panel Layout) -->
+      <section aria-label="Top charts">
+        <h2 class="font-display font-bold text-[22px] sm:text-[26px] tracking-tight mb-5">Top charts</h2>
+        <div id="top-charts-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 5. SECOND CURATED 5-CARD ROW ("Ace your midterms") -->
+      <section aria-label="Ace your midterms">
+        <div class="flex items-end justify-between mb-5 gap-4">
+          <div>
+            <h2 class="font-display font-bold text-[22px] sm:text-[26px] tracking-tight">Ace your midterms</h2>
+            <p class="text-[14px] text-m3-muted dark:text-m3-darkMuted mt-1">Rapid revision packs, lab viva sheets, and daily utilities</p>
+          </div>
+          <button onclick="openFilteredNotes({ type: 'PYQs' })" class="text-[14px] font-medium text-m3-blue dark:text-blue-400 hover:underline px-2 py-1 rounded-lg shrink-0">See more</button>
+        </div>
+        <div id="midterm-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- 6. FULL-WIDTH DARK MODE PROMO BANNER ("Eclipse your screen" equivalent) -->
+      <section aria-label="Dark mode switcher banner">
+        <div class="rounded-[24px] bg-[#202124] dark:bg-[#1E1F20] border border-transparent dark:border-gray-800 px-7 py-9 sm:px-12 sm:py-11 flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden relative">
+          <div class="max-w-lg text-center md:text-left">
+            <h2 class="font-display font-bold text-[26px] sm:text-[32px] text-white tracking-tight">Study late without eye strain</h2>
+            <p class="text-[#BDC1C6] text-[15px] mt-2">Switch KODIN to dark mode for comfortable 2 AM exam prep</p>
+            <button
+              id="promo-dark-btn"
+              onclick="toggleDarkMode()"
+              class="mt-6 px-6 py-2.5 rounded-full border border-white/70 text-white text-[14px] font-medium hover:bg-white/10 active:scale-[0.98] transition-all inline-flex items-center gap-2"
+            >
+              <span>Toggle Dark Mode</span>
+            </button>
+          </div>
+
+          <!-- Right Side: Crisp Black Pill Graphic with Glowing Stars & Crescent Moon SVG -->
+          <div class="shrink-0">
+            <div class="w-[240px] sm:w-[290px] h-[116px] sm:h-[136px] rounded-full bg-black flex items-center justify-center relative shadow-2xl border border-white/5">
+              <svg viewBox="0 0 280 130" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Glow Filter -->
+                <defs>
+                  <filter id="starGlow" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur stdDeviation="2.5" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                  </filter>
+                </defs>
+                <!-- Four-point stars matching Chrome Web Store banner -->
+                <path filter="url(#starGlow)" d="M74 28L77 38L87 41L77 44L74 54L71 44L61 41L71 38L74 28Z" fill="#FFFFFF"/>
+                <path filter="url(#starGlow)" d="M44 68L48 80L60 84L48 88L44 100L40 88L28 84L40 80L44 68Z" fill="#FFFFFF"/>
+                <path filter="url(#starGlow)" d="M108 66L111 75L120 78L111 81L108 90L105 81L96 78L105 75L108 66Z" fill="#FFFFFF"/>
+                <!-- Subtle mini sparkle -->
+                <circle cx="138" cy="40" r="2.2" fill="#FFFFFF" opacity="0.85"/>
+                <!-- Crisp Crescent Moon -->
+                <path filter="url(#starGlow)" d="M188 22C212 22 232 41.5 232 65C232 88.5 212 108 188 108C179.5 108 171.6 105.5 165 101.2C182.8 97.6 196.2 82.8 196.2 65C196.2 47.2 182.8 32.4 165 28.8C171.6 24.5 179.5 22 188 22Z" fill="#FFFFFF"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /tab-discover -->
+
+    <!-- =======================================================
+         TAB 2: NOTES & PYQs VAULT
+    ======================================================== -->
+    <div id="tab-notes" class="hidden space-y-6 animate-fade-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="font-display font-bold text-[28px] sm:text-[32px] tracking-tight">Notes &amp; PYQ Vault</h1>
+          <p class="text-m3-muted dark:text-m3-darkMuted text-[15px] mt-1">Verified topper notes, solved previous year papers, lab manuals, and syllabus PDFs.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-bookmarked-filter"
+            onclick="toggleBookmarkedFilter()"
+            class="px-4 py-2 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-700 hover:bg-m3-surface dark:hover:bg-m3-darkSurface transition-colors flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+            <span>Saved Only</span>
+          </button>
+          <button
+            onclick="resetNotesFilters()"
+            class="px-4 py-2 rounded-full text-sm font-medium text-m3-blue dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Panel -->
+      <div class="rounded-[20px] bg-m3-surface dark:bg-m3-darkSurface p-5 space-y-4">
+        <!-- Branch Filter Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted w-24 shrink-0">Branch</span>
+          <div id="filter-branch" class="flex flex-wrap gap-2"></div>
+        </div>
+        <!-- Semester Filter Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted w-24 shrink-0">Semester</span>
+          <div id="filter-semester" class="flex flex-wrap gap-2"></div>
+        </div>
+        <!-- Type Filter Row -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted w-24 shrink-0">Type</span>
+          <div id="filter-type" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="flex items-center justify-between text-sm text-m3-muted dark:text-m3-darkMuted">
+        <span id="notes-results-count">Showing all resources</span>
+      </div>
+
+      <!-- Notes Resource Grid -->
+      <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="notes-empty-state" class="hidden rounded-[24px] bg-m3-surface dark:bg-m3-darkSurface py-16 px-6 text-center">
+        <div class="w-16 h-16 rounded-full bg-white dark:bg-m3-darkBg mx-auto flex items-center justify-center text-m3-muted mb-4 shadow-sm">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <h3 class="font-display font-semibold text-lg">No matching resources found</h3>
+        <p class="text-sm text-m3-muted dark:text-m3-darkMuted mt-1 max-w-md mx-auto">Try clearing one of your active Branch, Semester, or Resource Type filters.</p>
+        <button onclick="resetNotesFilters()" class="mt-5 px-5 py-2.5 rounded-full bg-m3-blue text-white text-sm font-medium hover:bg-m3-blueHover transition-colors">
+          Show all resources
+        </button>
+      </div>
+    </div><!-- /tab-notes -->
+
+    <!-- =======================================================
+         TAB 3: INTERACTIVE STUDENT TOOLS
+    ======================================================== -->
+    <div id="tab-tools" class="hidden space-y-8 animate-fade-in">
+      <div>
+        <h1 class="font-display font-bold text-[28px] sm:text-[32px] tracking-tight">Student Utility Suite</h1>
+        <p class="text-m3-muted dark:text-m3-darkMuted text-[15px] mt-1">Instant browser-side calculators built for everyday semester planning.</p>
+      </div>
+
+      <!-- Quick Jump Pills for Tools -->
+      <div class="flex flex-wrap gap-2">
+        <button onclick="scrollToEl('tool-attendance')" class="px-4 py-2 rounded-full text-sm font-medium bg-[#D3EEFA] dark:bg-sky-900/50 text-m3-ink dark:text-sky-100 hover:brightness-95 transition">75% Attendance Tracker</button>
+        <button onclick="scrollToEl('tool-sgpa')" class="px-4 py-2 rounded-full text-sm font-medium bg-[#DCE5FA] dark:bg-indigo-900/50 text-m3-ink dark:text-indigo-100 hover:brightness-95 transition">SGPA / CGPA Calculator</button>
+        <button onclick="scrollToEl('tool-countdown')" class="px-4 py-2 rounded-full text-sm font-medium bg-[#FCE8D5] dark:bg-orange-900/50 text-m3-ink dark:text-orange-100 hover:brightness-95 transition">Exam Countdown Timer</button>
+      </div>
+
+      <!-- TOOL 1: 75% ATTENDANCE CALCULATOR -->
+      <section id="tool-attendance" class="rounded-[24px] bg-m3-surface dark:bg-m3-darkSurface p-6 sm:p-8 scroll-mt-32">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-[#C2E7FF] dark:bg-sky-900/70 text-sky-800 dark:text-sky-200 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-xl sm:text-2xl">75% Attendance Calculator</h2>
+              <p class="text-sm text-m3-muted dark:text-m3-darkMuted">See how many lectures you can safely bunk or must attend continuously.</p>
+            </div>
+          </div>
+          <span id="att-status-badge" class="self-start md:self-auto px-4 py-1.5 rounded-full text-sm font-semibold"></span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Inputs Column -->
+          <div class="lg:col-span-6 bg-white dark:bg-m3-darkBg rounded-[20px] p-5 space-y-4 border border-gray-100 dark:border-gray-800">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="att-attended" class="block text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted mb-1.5">Classes Attended</label>
+                <input id="att-attended" type="number" min="0" value="34" class="w-full px-4 py-3 rounded-xl bg-m3-surface dark:bg-m3-darkSurface font-mono text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-m3-blue" />
+              </div>
+              <div>
+                <label for="att-total" class="block text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted mb-1.5">Total Classes Held</label>
+                <input id="att-total" type="number" min="1" value="42" class="w-full px-4 py-3 rounded-xl bg-m3-surface dark:bg-m3-darkSurface font-mono text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-m3-blue" />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="att-target" class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted">Target Percentage (%)</label>
+                <div class="flex gap-1.5">
+                  <button onclick="setAttTarget(75)" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-m3-surface dark:bg-m3-darkSurface hover:bg-blue-100 dark:hover:bg-blue-900/40 transition">75%</button>
+                  <button onclick="setAttTarget(80)" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-m3-surface dark:bg-m3-darkSurface hover:bg-blue-100 dark:hover:bg-blue-900/40 transition">80%</button>
+                  <button onclick="setAttTarget(85)" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-m3-surface dark:bg-m3-darkSurface hover:bg-blue-100 dark:hover:bg-blue-900/40 transition">85%</button>
+                </div>
+              </div>
+              <input id="att-target" type="number" min="1" max="100" value="75" class="w-full px-4 py-3 rounded-xl bg-m3-surface dark:bg-m3-darkSurface font-mono text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-m3-blue" />
+            </div>
+
+            <!-- What-if Simulator Buttons -->
+            <div class="pt-2 flex flex-wrap gap-2">
+              <button onclick="simulateLecture(true)" class="flex-1 py-2.5 px-4 rounded-full bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-sm font-semibold hover:brightness-95 transition">
+                +1 Attend Next
+              </button>
+              <button onclick="simulateLecture(false)" class="flex-1 py-2.5 px-4 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-sm font-semibold hover:brightness-95 transition">
+                +1 Bunk Next
+              </button>
+            </div>
+          </div>
+
+          <!-- Output Card Column -->
+          <div class="lg:col-span-6 bg-white dark:bg-m3-darkBg rounded-[20px] p-6 border border-gray-100 dark:border-gray-800 flex flex-col justify-between h-full">
+            <div class="flex items-end justify-between gap-4">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted">Current Attendance</div>
+                <div id="att-percent-display" class="font-display font-extrabold text-[44px] leading-none mt-1 tabular-nums">80.95%</div>
+              </div>
+              <div class="text-right">
+                <div id="att-ratio-display" class="font-mono text-sm font-semibold text-m3-muted dark:text-m3-darkMuted">34 / 42 classes</div>
+                <div id="att-target-label" class="text-xs text-m3-muted dark:text-m3-darkMuted mt-0.5">Target: 75%</div>
+              </div>
+            </div>
+
+            <!-- Visual Progress Bar with Target Marker -->
+            <div class="mt-6">
+              <div class="relative h-4 rounded-full bg-gray-100 dark:bg-gray-800 overflow-hidden">
+                <div id="att-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 80.95%"></div>
+                <div id="att-target-marker" class="absolute top-0 bottom-0 w-0.5 bg-m3-ink dark:bg-white opacity-70" style="left: 75%"></div>
+              </div>
+              <div class="flex justify-between text-[11px] font-mono text-m3-muted dark:text-m3-darkMuted mt-1.5">
+                <span>0%</span>
+                <span id="att-marker-text">Target 75%</span>
+                <span>100%</span>
+              </div>
+            </div>
+
+            <!-- Actionable Verdict Box -->
+            <div id="att-verdict-box" class="mt-5 p-4 rounded-2xl text-[14px] leading-relaxed font-medium"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOL 2: SGPA / CGPA CALCULATOR -->
+      <section id="tool-sgpa" class="rounded-[24px] bg-m3-surface dark:bg-m3-darkSurface p-6 sm:p-8 scroll-mt-32">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-[#DCE5FA] dark:bg-indigo-900/70 text-indigo-800 dark:text-indigo-200 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-xl sm:text-2xl">SGPA &amp; CGPA Predictor</h2>
+              <p class="text-sm text-m3-muted dark:text-m3-darkMuted">Add subjects, credits, and expected grades for instant GPA projection.</p>
+            </div>
+          </div>
+          <button onclick="addSgpaRow()" class="self-start sm:self-auto px-4 py-2 rounded-full bg-m3-blue text-white text-sm font-medium hover:bg-m3-blueHover transition-colors inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" d="M12 5v14M5 12h14"/></svg>
+            Add Subject
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Subject Rows -->
+          <div class="lg:col-span-8 bg-white dark:bg-m3-darkBg rounded-[20px] p-4 sm:p-5 border border-gray-100 dark:border-gray-800">
+            <div class="hidden sm:grid grid-cols-12 gap-3 text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted pb-3 px-1">
+              <div class="col-span-6">Subject Name</div>
+              <div class="col-span-2">Credits</div>
+              <div class="col-span-3">Expected Grade</div>
+              <div class="col-span-1 text-right">Del</div>
+            </div>
+            <div id="sgpa-rows" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Live Result Sidebar -->
+          <div class="lg:col-span-4 space-y-4">
+            <div class="bg-white dark:bg-m3-darkBg rounded-[20px] p-6 border border-gray-100 dark:border-gray-800 text-center">
+              <div class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted">Calculated SGPA</div>
+              <div id="sgpa-output" class="font-display font-extrabold text-[48px] leading-tight mt-1 tabular-nums text-m3-blue dark:text-blue-400">8.95</div>
+              <div id="sgpa-tier-badge" class="inline-block mt-2 px-3.5 py-1 rounded-full text-xs font-semibold"></div>
+              <div id="sgpa-credits-summary" class="text-xs text-m3-muted dark:text-m3-darkMuted mt-4 pt-3 border-t border-gray-100 dark:border-gray-800"></div>
+            </div>
+
+            <!-- Optional CGPA Predictor -->
+            <div class="bg-white dark:bg-m3-darkBg rounded-[20px] p-5 border border-gray-100 dark:border-gray-800 space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted">Optional: Cumulative CGPA</div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="prev-cgpa" class="block text-[11px] text-m3-muted dark:text-m3-darkMuted mb-1">Prev CGPA</label>
+                  <input id="prev-cgpa" type="number" step="0.01" min="0" max="10" placeholder="e.g. 8.4" class="w-full px-3 py-2 rounded-xl bg-m3-surface dark:bg-m3-darkSurface font-mono text-sm focus:outline-none focus:ring-2 focus:ring-m3-blue" />
+                </div>
+                <div>
+                  <label for="prev-credits" class="block text-[11px] text-m3-muted dark:text-m3-darkMuted mb-1">Prev Credits</label>
+                  <input id="prev-credits" type="number" min="0" placeholder="e.g. 42" class="w-full px-3 py-2 rounded-xl bg-m3-surface dark:bg-m3-darkSurface font-mono text-sm focus:outline-none focus:ring-2 focus:ring-m3-blue" />
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-gray-100 dark:border-gray-800">
+                <span class="text-sm font-medium">Projected CGPA</span>
+                <span id="cgpa-output" class="font-mono font-bold text-lg text-m3-blue dark:text-blue-400">—</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOOL 3: LIVE EXAM COUNTDOWN -->
+      <section id="tool-countdown" class="rounded-[24px] bg-m3-surface dark:bg-m3-darkSurface p-6 sm:p-8 scroll-mt-32">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-[#FCE8D5] dark:bg-orange-900/70 text-orange-800 dark:text-orange-200 flex items-center justify-center shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <h2 class="font-display font-bold text-xl sm:text-2xl">Exam Countdown Timer</h2>
+              <p class="text-sm text-m3-muted dark:text-m3-darkMuted">Track your next midterm or end-sem exam down to the second.</p>
+            </div>
+          </div>
+          <div id="countdown-active-name" class="px-4 py-1.5 rounded-full bg-white dark:bg-m3-darkBg text-sm font-semibold text-m3-ink dark:text-white border border-gray-200 dark:border-gray-700"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Countdown Tiles -->
+          <div class="lg:col-span-7 grid grid-cols-4 gap-3 sm:gap-4">
+            <div class="bg-white dark:bg-m3-darkBg rounded-[20px] p-4 sm:p-6 text-center border border-gray-100 dark:border-gray-800">
+              <div id="cd-days" class="font-display font-extrabold text-3xl sm:text-5xl tabular-nums text-m3-blue dark:text-blue-400">00</div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted mt-1.5">Days</div>
+            </div>
+            <div class="bg-white dark:bg-m3-darkBg rounded-[20px] p-4 sm:p-6 text-center border border-gray-100 dark:border-gray-800">
+              <div id="cd-hours" class="font-display font-extrabold text-3xl sm:text-5xl tabular-nums">00</div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted mt-1.5">Hours</div>
+            </div>
+            <div class="bg-white dark:bg-m3-darkBg rounded-[20px] p-4 sm:p-6 text-center border border-gray-100 dark:border-gray-800">
+              <div id="cd-mins" class="font-display font-extrabold text-3xl sm:text-5xl tabular-nums">00</div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted mt-1.5">Mins</div>
+            </div>
+            <div class="bg-white dark:bg-m3-darkBg rounded-[20px] p-4 sm:p-6 text-center border border-gray-100 dark:border-gray-800">
+              <div id="cd-secs" class="font-display font-extrabold text-3xl sm:text-5xl tabular-nums text-emerald-600 dark:text-emerald-400">00</div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted mt-1.5">Secs</div>
+            </div>
+          </div>
+
+          <!-- Customizer Form -->
+          <div class="lg:col-span-5 bg-white dark:bg-m3-darkBg rounded-[20px] p-5 border border-gray-100 dark:border-gray-800 space-y-3.5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted">Set Custom Exam</div>
+            <input id="custom-exam-name" type="text" placeholder="e.g., DSA Exam" class="w-full px-3.5 py-2.5 rounded-xl bg-m3-surface dark:bg-m3-darkSurface text-sm focus:outline-none focus:ring-2 focus:ring-m3-blue" />
+            <input id="custom-exam-date" type="datetime-local" class="w-full px-3.5 py-2.5 rounded-xl bg-m3-surface dark:bg-m3-darkSurface text-sm focus:outline-none focus:ring-2 focus:ring-m3-blue" />
+            <button onclick="saveCustomExam()" class="w-full py-2.5 rounded-full bg-m3-blue text-white text-sm font-medium hover:bg-m3-blueHover transition-colors">
+              Update Countdown
+            </button>
+          </div>
+        </div>
+      </section>
+    </div><!-- /tab-tools -->
+
+    <!-- =======================================================
+         TAB 4: CAMPUS HUB (Mess Menu, Bus Schedule, Notices)
+    ======================================================== -->
+    <div id="tab-campus" class="hidden space-y-10 animate-fade-in">
+      <div>
+        <h1 class="font-display font-bold text-[28px] sm:text-[32px] tracking-tight">Campus Daily Hub</h1>
+        <p class="text-m3-muted dark:text-m3-darkMuted text-[15px] mt-1">Hostel mess menu, shuttle bus timings, and verified department notices.</p>
+      </div>
+
+      <!-- 1. TODAY'S MESS MENU -->
+      <section class="rounded-[24px] bg-m3-surface dark:bg-m3-darkSurface p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="font-display font-bold text-xl sm:text-2xl">Hostel Mess Menu</h2>
+            <p class="text-sm text-m3-muted dark:text-m3-darkMuted mt-0.5">Tap any day to check meals and timings.</p>
+          </div>
+          <div id="mess-day-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="mess-meals-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- 2. COLLEGE BUS SCHEDULE + CAMPUS NOTICES -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- College Bus Schedule -->
+        <section class="lg:col-span-7 rounded-[24px] bg-m3-surface dark:bg-m3-darkSurface p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="font-display font-bold text-xl">College Bus Schedule</h2>
+              <p class="text-xs text-m3-muted dark:text-m3-darkMuted mt-0.5">Daily weekday shuttle timings (Gate 1 departure)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300">On Schedule</span>
+          </div>
+          <div id="bus-schedule-list" class="space-y-3"></div>
+        </section>
+
+        <!-- Recent Campus Notices -->
+        <section class="lg:col-span-5 rounded-[24px] bg-m3-surface dark:bg-m3-darkSurface p-6">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h2 class="font-display font-bold text-xl">Recent Campus Notices</h2>
+              <p class="text-xs text-m3-muted dark:text-m3-darkMuted mt-0.5">Exam cell, holidays &amp; lab updates</p>
+            </div>
+          </div>
+          <div id="campus-notices-list" class="space-y-3"></div>
+        </section>
+      </div>
+    </div><!-- /tab-campus -->
+
+  </main>
+
+  <!-- =========================================================
+       MINIMAL FOOTER
+  ========================================================== -->
+  <footer class="border-t border-gray-100 dark:border-gray-800/80 py-8">
+    <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-m3-muted dark:text-m3-darkMuted">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-bold text-sm text-m3-ink dark:text-white">kodin</span>
+        <span>·</span>
+        <span>Built for college students — fast, clean, distraction-free.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <button onclick="switchTab('notes')" class="hover:text-m3-blue transition-colors">Notes Vault</button>
+        <button onclick="switchTab('tools')" class="hover:text-m3-blue transition-colors">Calculators</button>
+        <button onclick="switchTab('campus')" class="hover:text-m3-blue transition-colors">Mess &amp; Bus</button>
+        <button onclick="toggleDarkMode()" class="hover:text-m3-blue transition-colors">Theme</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MATERIAL 3 RESOURCE DETAIL MODAL
+  ========================================================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="detail-modal-card" class="w-full max-w-2xl max-h-[85vh] overflow-y-auto rounded-[28px] bg-white dark:bg-[#1E1F20] shadow-modal border border-gray-100 dark:border-gray-700/80 animate-fade-in">
+      <!-- Modal Header Banner -->
+      <div class="relative p-4 sm:p-7 pb-0">
+        <button onclick="closeDetailModal()" class="absolute top-3 right-3 sm:top-5 sm:right-5 z-10 shadow-sm p-2 rounded-full bg-m3-surface dark:bg-gray-800 text-m3-muted hover:text-m3-ink dark:hover:text-white transition-colors" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-5 items-start">
+          <div id="modal-thumb" class="w-full sm:w-44 h-32 sm:h-auto aspect-[16/10] rounded-2xl overflow-hidden shrink-0 shadow-sm"></div>
+          <div class="sm:pr-8">
+            <div class="flex flex-wrap items-center gap-2 mb-2">
+              <span id="modal-code" class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-900/40 text-m3-blue dark:text-blue-300"></span>
+              <span id="modal-branch-sem" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-m3-surface dark:bg-gray-800 text-m3-muted dark:text-m3-darkMuted"></span>
+              <span id="modal-type" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300"></span>
+            </div>
+            <h2 id="modal-title" class="font-display font-bold text-xl sm:text-2xl leading-snug"></h2>
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1 sm:gap-3 mt-2 text-xs sm:text-sm text-m3-muted dark:text-m3-darkMuted">
+              <span id="modal-rating" class="font-semibold text-m3-ink dark:text-white inline-flex items-center gap-1"></span>
+              <span>·</span>
+              <span id="modal-students" class="whitespace-nowrap"></span>
+              <span>·</span>
+              <span class="inline-flex items-center gap-1 text-m3-blue dark:text-blue-400 font-medium">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                Verified Topper Pack
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 sm:p-7 space-y-6">
+        <p id="modal-desc" class="text-[14.5px] leading-relaxed text-m3-muted dark:text-m3-darkMuted"></p>
+
+        <!-- Action Buttons Row -->
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="modal-download-btn" onclick="triggerDemoDownload()" class="flex-1 sm:flex-none px-6 py-2.5 rounded-full bg-m3-blue hover:bg-m3-blueHover text-white text-sm font-medium transition-colors inline-flex items-center justify-center gap-2">
+           <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            Watch One-Shot
+          </button>
+          <button id="modal-bookmark-btn" onclick="toggleCurrentBookmark()" class="px-5 py-2.5 rounded-full border border-gray-300 dark:border-gray-600 hover:bg-m3-surface dark:hover:bg-gray-800 text-sm font-medium transition-colors inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+            <span id="modal-bookmark-text">Bookmark</span>
+          </button>
+          <button onclick="copyShareLink()" class="px-4 py-2.5 rounded-full border border-gray-300 dark:border-gray-600 hover:bg-m3-surface dark:hover:bg-gray-800 text-sm font-medium transition-colors inline-flex items-center gap-1.5" title="Copy resource link">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            Share
+          </button>
+        </div>
+
+        <!-- Preview Syllabus / Units Checklist -->
+        <div class="rounded-2xl bg-m3-surface dark:bg-m3-darkBg p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display font-semibold text-sm uppercase tracking-wider text-m3-muted dark:text-m3-darkMuted">Syllabus Topics &amp; Revision Tracker</h3>
+            <span id="modal-progress-pill" class="text-xs font-mono font-semibold text-m3-blue dark:text-blue-400"></span>
+          </div>
+          <div id="modal-units-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION CONTAINER
+  ========================================================== -->
+  <div id="toast-container" class="fixed bottom-6 inset-x-0 flex justify-center px-4 z-50 pointer-events-none"></div>
+ <!-- =========================================================    APPLICATION JAVASCRIPT
+  ========================================================== -->
+<script src="data.js"></script>
+<script src="script.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js');
+      });
+    }
+  </script>
+</body>
+</html>
+</body>
+</html>
