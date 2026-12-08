@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%231A73E8'/><text x='50%' y='53%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='38'>K</text></svg>">
-    <link rel="manifest" href="./manifest.json">
+  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#131314">
-  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><polygon points='16,4 50,35 16,52' fill='%230D6EFD'/><polygon points='16,52 50,35 50,52' fill='%2338BDF8'/><polygon points='50,22 86,52 50,52' fill='%234DD8F8'/><polygon points='16,52 50,52 16,68' fill='%230284C7'/><polygon points='16,68 50,52 50,96' fill='%230F5298'/></svg>">
+ <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
   <!-- Google Fonts: Plus Jakarta Sans, Inter, and JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,17 +70,15 @@
         <button onclick="switchTab('discover')" class="flex items-center gap-2.5 group focus:outline-none shrink-0" aria-label="KODIN Home">
           <!-- Custom Colorful Geometric SVG Emblem (Chrome Web Store inspired) -->
           <div class="w-9 h-9 rounded-xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
-            <svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="2" y="2" width="36" height="36" rx="11" fill="#F1F3F4" class="dark:fill-[#282A2C]"/>
-              <!-- Left vertical bar (Google Blue) -->
-              <rect x="10" y="9" width="5.5" height="22" rx="2.75" fill="#1A73E8"/>
-              <!-- Upper diagonal arm (Google Green) -->
-              <path d="M18.5 19.5L27.5 10.5C28.5 9.5 30.1 9.5 31 10.5C31.9 11.4 31.9 13 30.9 13.9L22.2 22.6" stroke="#34A853" stroke-width="5" stroke-linecap="round"/>
-              <!-- Lower diagonal arm (Google Red/Yellow accent) -->
-              <path d="M19.5 19.8L28.5 28.8" stroke="#EA4335" stroke-width="5" stroke-linecap="round"/>
-              <!-- Center pivot dot (Google Yellow) -->
-              <circle cx="19.5" cy="20" r="3.4" fill="#FBBC04"/>
-            </svg>
+        <svg viewBox="0 0 40 40" class="w-9 h-9" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="36" height="36" rx="11" fill="#F1F3F4" class="dark:fill-[#282A2C]"/>
+  <polygon points="10.5,6.5 20.5,15.5 10.5,20.5" fill="#0D6EFD"/>
+  <polygon points="10.5,20.5 20.5,15.5 20.5,20.5" fill="#38BDF8"/>
+  <polygon points="20.5,11.5 30.5,20.5 20.5,20.5" fill="#4DD8F8"/>
+  <polygon points="10.5,20.5 20.5,20.5 10.5,24.5" fill="#0284C7"/>
+  <polygon points="10.5,24.5 20.5,20.5 20.5,33.5" fill="#0F5298"/>
+  <polygon points="10.5,24.5 20.5,20.5 20.5,22.3" fill="#0A3D73"/>
+</svg>
           </div>
           <div class="flex flex-col items-start leading-none">
             <span class="font-display font-bold text-[21px] tracking-tight text-m3-ink dark:text-white">kodin</span>
